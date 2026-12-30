@@ -6,6 +6,9 @@ on:
       - 'server/**'
       - 'shared/**'
       - 'test/**'
+      - 'client/**'
+      - 'build.js'
+      - 'Dockerfile'
       - 'package*.json'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
@@ -29,3 +32,14 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - run: npm run build
+      - name: Start the production app and check browser assets and database
+        run: |
+          node server/index.js &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:3000/health | grep mongodb
+          curl -fsS http://127.0.0.1:3000/ | grep 'app.js'
+          curl -fsS http://127.0.0.1:3000/app.css -o /dev/null
+          curl -fsS http://127.0.0.1:3000/app.js -o /dev/null
+          node scripts/smoke.js
