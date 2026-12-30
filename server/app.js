@@ -15,6 +15,7 @@ export function createApp(store, mode = 'mongodb') {
     await store.ping()
     res.json({ ok: true, mode })
   })
+  app.use('/api/restore', express.json({ limit: '7mb' }))
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store')
     next()
