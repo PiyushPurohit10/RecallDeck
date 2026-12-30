@@ -7,6 +7,7 @@ on:
       - 'shared/**'
       - 'test/**'
       - 'client/**'
+      - 'scripts/**'
       - 'build.js'
       - 'Dockerfile'
       - 'package*.json'
@@ -16,7 +17,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     services:
       mongo:
@@ -33,6 +34,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - run: npm install --no-save --no-audit --no-fund playwright@1.56.1
+      - run: npx playwright install chromium --with-deps
       - name: Start the production app and check browser assets and database
         run: |
           node server/index.js &
@@ -43,3 +46,4 @@ jobs:
           curl -fsS http://127.0.0.1:3000/app.css -o /dev/null
           curl -fsS http://127.0.0.1:3000/app.js -o /dev/null
           node scripts/smoke.js
+          node scripts/browser.mjs
