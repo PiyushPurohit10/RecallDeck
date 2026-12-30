@@ -1,0 +1,23 @@
+dialog{width:min(540px,94vw);max-height:90dvh;border:none;border-radius:22px;padding:26px;color:#22241f;box-shadow:0 20px 70px #2223}
+dialog::backdrop{background:#1c1e1a77;backdrop-filter:blur(3px)}
+dialog header{font-size:21px;letter-spacing:-.6px;margin-bottom:18px}
+dialog p{margin:16px 0;overflow-wrap:anywhere}
+form label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}
+input,select,textarea{background:white;border:1px solid #d1d3cb;border-radius:10px;padding:11px 12px;display:block;width:100%;min-width:0;font-size:15px;font-weight:400}
+form input,form textarea,form select{margin-top:6px}
+textarea{resize:vertical}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{justify-content:end;margin-top:22px}
+button.danger{color:white;background:#b5322c}
+.review h2{margin:14px 0 8px}
+.review a{font-size:14px;color:#4f4193;width:fit-content}
+.review small{overflow-wrap:anywhere}
+details,pre{margin:15px 0;padding:16px;border-radius:12px;background:#f7f7f2}
+details p{margin:10px 0 0}
+summary svg{vertical-align:middle}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 system-ui;background:#fff1e8;max-height:35dvh;overflow:auto}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.grades button{flex-direction:column;padding:12px 4px;gap:3px}
+.grades button:hover{background:#dcf3df}
+[role=alert]{padding:12px;border-radius:10px;background:#ffe0dc;margin-bottom:12px;color:#932d29;overflow-wrap:anywhere}
+.error button{display:inline-block;margin-left:10px}
