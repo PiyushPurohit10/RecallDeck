@@ -1,3 +1,4 @@
+import { restore } from './restore.js'
 import { Router } from 'express'
 import { add, modify } from './deck.js'
 import { loadExamples } from './examples.js'
@@ -12,6 +13,10 @@ export function routes(store) {
   router.post('/cards', async (req, res) => {
     add(res.locals.deck, req.body, res.locals.day)
     res.status(201)
+    await res.locals.commit()
+  })
+  router.post('/restore', async (req, res) => {
+    restore(res.locals.deck, req.body?.cards)
     await res.locals.commit()
   })
   router.post('/examples', async (req, res) => {
