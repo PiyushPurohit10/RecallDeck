@@ -1,0 +1,36 @@
+@media(max-width:1000px){
+  main .layout{grid-template-columns:minmax(0,1fr) 255px;gap:17px}
+  .problems article{grid-template-columns:1fr auto;gap:10px}
+  .problems time{grid-column:1;grid-row:2}
+  .problems .tools{grid-column:2;grid-row:2;justify-content:end}
+  .problems .tag{justify-self:end}
+  .layout .panel{padding:16px}
+}
+@media(max-width:760px){
+  .mast .wrap.row{flex-wrap:wrap;padding:15px 0;gap:14px}
+  .mast nav{order:3;width:100%}
+  .mast nav button{flex:1}
+  .mast .brand{font-size:20px}
+  .mast .primary{padding:10px;font-size:14px}
+  main .layout{grid-template-columns:1fr;margin-top:22px}
+  main .hero{padding:25px;min-height:0}
+  main .date{height:58px;font-size:13px}
+  .hero .deck-art{width:31%}
+  .layout .list h2{font-size:21px}
+  .layout .filters select{flex:1;max-width:calc(50% - 5px)}
+  .filters .search{flex-basis:100%}
+  .layout .filters{align-items:stretch}
+  .problems article{padding:16px}
+  .actions button{padding:10px 13px;font-size:14px}
+}
+@media(max-width:540px){
+  .hero .deck-art{display:none}
+  dialog .grades{grid-template-columns:1fr 1fr}
+  .hero h1{max-width:100%}
+  .mast .brand svg{width:30px;height:30px}
+  .layout .text{padding:5px}
+  .mast .wrap{width:94%}
+  .wrap .hero{padding:24px 20px}
+  .review pre{max-height:none}
+  dialog form input,dialog form textarea,dialog form select{font-size:16px}
+}
